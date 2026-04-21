@@ -1,24 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幽默的哲學｜四大理論互動知識站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'superiority': '#F97316',
+                        'superiority-light': '#FFF7ED',
+                        'relief': '#EC4899',
+                        'relief-light': '#FDF2F8',
+                        'incongruity': '#8B5CF6',
+                        'incongruity-light': '#F5F3FF',
+                        'bvt': '#10B981',
+                        'bvt-light': '#ECFDF5',
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        * { font-family: 'Noto Sans TC', sans-serif; }
+        .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px) scale(1.02); }
+        .modal-backdrop { backdrop-filter: blur(8px); }
+        .gradient-text { background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .timeline-dot::before {
+            content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+            width: 3px; background: linear-gradient(to bottom, #F97316, #EC4899, #8B5CF6, #10B981);
+            transform: translateX(-50%);
+        }
+        .audio-visualizer span {
+            display: inline-block; width: 3px; background: #8B5CF6;
+            animation: visualizer 1s ease-in-out infinite;
+        }
+        .audio-visualizer span:nth-child(1) { height: 8px; animation-delay: 0s; }
+        .audio-visualizer span:nth-child(2) { height: 16px; animation-delay: 0.1s; }
+        .audio-visualizer span:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+        .audio-visualizer span:nth-child(4) { height: 20px; animation-delay: 0.3s; }
+        .audio-visualizer span:nth-child(5) { height: 10px; animation-delay: 0.4s; }
+        @keyframes visualizer {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1.2); }
+        }
+        .confetti {
+            position: fixed; width: 10px; height: 10px; pointer-events: none; z-index: 9999;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .quote-mark { font-size: 4rem; line-height: 1; opacity: 0.2; }
+        .scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Dark Mode Toggle -->
+    <button onclick="toggleDark()" class="fixed top-4 right-4 z-50 bg-white dark:bg-gray-800 shadow-lg rounded-full p-3 hover:scale-110 transition-transform">
+        <i class="fas fa-moon dark:hidden text-gray-700"></i>
+        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+    </button>
+
+    <!-- ====== 1. 標頭區 ====== -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white min-h-[70vh] flex items-center justify-center">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 text-6xl animate-float">😂</div>
+            <div class="absolute top-20 right-20 text-5xl animate-float" style="animation-delay:0.5s">🎭</div>
+            <div class="absolute bottom-20 left-1/4 text-4xl animate-float" style="animation-delay:1s">🤔</div>
+            <div class="absolute bottom-10 right-1/3 text-5xl animate-float" style="animation-delay:1.5s">😆</div>
+            <div class="absolute top-1/3 left-1/3 text-3xl animate-float" style="animation-delay:0.8s">🎪</div>
+            <div class="absolute top-1/4 right-1/4 text-4xl animate-float" style="animation-delay:1.2s">🤡</div>
+        </div>
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <div class="text-7xl md:text-9xl mb-6 animate-bounce-slow">😂</div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black mb-4 tracking-tight">
+                幽默的哲學
+            </h1>
+            <p class="text-xl md:text-2xl lg:text-3xl font-light opacity-90 mb-8">
+                從柏拉圖到2026迷因時代，我們到底為什麼會笑？
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm md:text-base opacity-80">
+                <span class="bg-white/20 px-4 py-2 rounded-full"><i class="fas fa-crown mr-2"></i>優越理論</span>
+                <span class="bg-white/20 px-4 py-2 rounded-full"><i class="fas fa-bolt mr-2"></i>釋放理論</span>
+                <span class="bg-white/20 px-4 py-2 rounded-full"><i class="fas fa-puzzle-piece mr-2"></i>失諧理論</span>
+                <span class="bg-white/20 px-4 py-2 rounded-full"><i class="fas fa-shield-alt mr-2"></i>良性違反理論</span>
+            </div>
+            <div class="mt-12 animate-pulse-slow">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== 2. NotebookLM Podcast 區 ====== -->
+    <section class="py-16 px-6 bg-white dark:bg-gray-800">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3">
+                    <span class="bg-gradient-to-r from-purple-500 to-pink-500 gradient-text">🎙️ NotebookLM 脫口秀版 Audio Overview</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400">兩位主持人帶你走進幽默的深層邏輯</p>
+            </div>
+
             <div class="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 rounded-3xl p-8 md:p-10 border border-purple-100 dark:border-purple-800">
-                <!-- Audio Player UI -->
-                <div class="bg-white dark:bg-gray-700 rounded-2xl p-6 shadow-lg mb-8">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center">
-                            <i class="fas fa-headphones text-white text-2xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h3 class="font-bold text-lg dark:text-white">幽默是場「良性犯規」</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">主持人 A & B 的完整對談</p>
-                        </div>
-                        <div class="audio-visualizer h-6 flex items-end gap-1">
-                            <span></span><span></span><span></span><span></span><span></span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 dark:text-gray-300 font-medium mb-2">🎙️ 點擊播放 NotebookLM 脫口秀版完整對談（幽默的哲學）</p>
-                    <audio controls autoplay="false" class="w-full">
-                        <source src="https://pixeldrain.com/u/9uY77fdT" type="audio/mp4">
-                        你的瀏覽器不支援音檔播放。
-                    </audio>
-                </div>
+    <div class="bg-white dark:bg-gray-700 rounded-2xl p-6 shadow-lg mb-8">
+        <div class="flex items-center gap-4 mb-4">
+            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center">
+                <i class="fas fa-headphones text-white text-2xl"></i>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-bold text-lg dark:text-white">幽默是場「良性犯規」</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">主持人 A & B 的完整對談</p>
+            </div>
+        </div>
+        
+        <p class="text-sm text-gray-600 dark:text-gray-300 font-medium mb-4">
+            🎙️ 點擊播放 NotebookLM 脫口秀版完整對談（幽默的哲學）
+        </p>
+        
+        <!-- GitHub raw 音檔連結（已修正） -->
+        <audio controls preload="metadata" crossorigin="anonymous" class="w-full">
+            <source src="https://raw.githubusercontent.com/tw-riviera/humor-philosophy/main/4c038-7e10a.m4a" type="audio/mp4">
+            你的瀏覽器不支援音檔播放。
+        </audio>
+    </div>
 
                 <!-- 精華金句 -->
                 <div class="grid md:grid-cols-2 gap-6">
@@ -38,3 +168,736 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ====== 3. 四大理論互動卡片區 ====== -->
+    <section class="py-16 px-6 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">
+                    <span class="bg-gradient-to-r from-orange-500 via-pink-500 to-purple-500 gradient-text">四大理論互動卡片</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg">點擊卡片深入探索每個理論的完整內容</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 優越理論卡片 -->
+                <div onclick="openModal('superiority')" class="card-hover bg-white dark:bg-gray-800 rounded-3xl shadow-lg overflow-hidden cursor-pointer border-t-4 border-superiority scroll-reveal">
+                    <div class="p-6">
+                        <div class="text-5xl mb-4">👑</div>
+                        <h3 class="text-xl font-bold text-superiority mb-2">優越理論</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Superiority Theory</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                            笑 = 「我比你強」的瞬間榮耀感。從柏拉圖到霍布斯，笑的本質是一種「權力展演」。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-superiority-light dark:bg-superiority/20 text-superiority px-2 py-1 rounded-full">柏拉圖</span>
+                            <span class="text-xs bg-superiority-light dark:bg-superiority/20 text-superiority px-2 py-1 rounded-full">霍布斯</span>
+                            <span class="text-xs bg-superiority-light dark:bg-superiority/20 text-superiority px-2 py-1 rounded-full">香蕉皮</span>
+                        </div>
+                    </div>
+                    <div class="bg-superiority-light dark:bg-superiority/10 px-6 py-3 flex items-center justify-between">
+                        <span class="text-xs text-superiority font-medium">點擊展開詳情</span>
+                        <i class="fas fa-arrow-right text-superiority"></i>
+                    </div>
+                </div>
+
+                <!-- 釋放理論卡片 -->
+                <div onclick="openModal('relief')" class="card-hover bg-white dark:bg-gray-800 rounded-3xl shadow-lg overflow-hidden cursor-pointer border-t-4 border-relief scroll-reveal">
+                    <div class="p-6">
+                        <div class="text-5xl mb-4">⚡</div>
+                        <h3 class="text-xl font-bold text-relief mb-2">釋放理論</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Relief Theory</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                            笑 = 壓抑能量的安全閥。佛洛伊德發現，笑是讓禁忌慾望偷偷釋放的逃生梯。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-relief-light dark:bg-relief/20 text-relief px-2 py-1 rounded-full">佛洛伊德</span>
+                            <span class="text-xs bg-relief-light dark:bg-relief/20 text-relief px-2 py-1 rounded-full">史賓塞</span>
+                            <span class="text-xs bg-relief-light dark:bg-relief/20 text-relief px-2 py-1 rounded-full">政治笑話</span>
+                        </div>
+                    </div>
+                    <div class="bg-relief-light dark:bg-relief/10 px-6 py-3 flex items-center justify-between">
+                        <span class="text-xs text-relief font-medium">點擊展開詳情</span>
+                        <i class="fas fa-arrow-right text-relief"></i>
+                    </div>
+                </div>
+
+                <!-- 失諧理論卡片 -->
+                <div onclick="openModal('incongruity')" class="card-hover bg-white dark:bg-gray-800 rounded-3xl shadow-lg overflow-hidden cursor-pointer border-t-4 border-incongruity scroll-reveal">
+                    <div class="p-6">
+                        <div class="text-5xl mb-4">🧩</div>
+                        <h3 class="text-xl font-bold text-incongruity mb-2">失諧理論</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Incongruity Theory</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                            笑 = 大腦預期與現實的認知錯位。康德說，笑聲來自「從期待到期待落空的突然轉換」。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-incongruity-light dark:bg-incongruity/20 text-incongruity px-2 py-1 rounded-full">康德</span>
+                            <span class="text-xs bg-incongruity-light dark:bg-incongruity/20 text-incongruity px-2 py-1 rounded-full">花酒</span>
+                            <span class="text-xs bg-incongruity-light dark:bg-incongruity/20 text-incongruity px-2 py-1 rounded-full">駱駝廣告</span>
+                        </div>
+                    </div>
+                    <div class="bg-incongruity-light dark:bg-incongruity/10 px-6 py-3 flex items-center justify-between">
+                        <span class="text-xs text-incongruity font-medium">點擊展開詳情</span>
+                        <i class="fas fa-arrow-right text-incongruity"></i>
+                    </div>
+                </div>
+
+                <!-- 良性違反理論卡片 -->
+                <div onclick="openModal('bvt')" class="card-hover bg-white dark:bg-gray-800 rounded-3xl shadow-lg overflow-hidden cursor-pointer border-t-4 border-bvt scroll-reveal relative">
+                    <div class="absolute top-3 right-3 bg-bvt text-white text-xs font-bold px-2 py-1 rounded-full animate-pulse">2026 主流</div>
+                    <div class="p-6">
+                        <div class="text-5xl mb-4">🛡️</div>
+                        <h3 class="text-xl font-bold text-bvt mb-2">良性違反理論</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Benign Violation Theory</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-4">
+                            幽默 = 違反 + 良性 + 同時性。大腦的安檢員偵測威脅，邊緣系統判定「解除警報」。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-bvt-light dark:bg-bvt/20 text-bvt px-2 py-1 rounded-full">McGraw</span>
+                            <span class="text-xs bg-bvt-light dark:bg-bvt/20 text-bvt px-2 py-1 rounded-full">教堂實驗</span>
+                            <span class="text-xs bg-bvt-light dark:bg-bvt/20 text-bvt px-2 py-1 rounded-full">地獄梗</span>
+                        </div>
+                    </div>
+                    <div class="bg-bvt-light dark:bg-bvt/10 px-6 py-3 flex items-center justify-between">
+                        <span class="text-xs text-bvt font-medium">點擊展開詳情</span>
+                        <i class="fas fa-arrow-right text-bvt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== 4. 趣味小測驗區 ====== -->
+    <section class="py-16 px-6 bg-white dark:bg-gray-800">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10 scroll-reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3">
+                    <span class="bg-gradient-to-r from-blue-500 to-purple-500 gradient-text">🧪 測測你屬於哪種幽默理論？</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400">5 題選擇題，看看你的幽默 DNA 偏向哪一派！</p>
+            </div>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="quiz-question bg-gray-50 dark:bg-gray-700 rounded-2xl p-6 scroll-reveal" data-q="1">
+                    <h3 class="font-bold text-lg mb-4 dark:text-white"><span class="text-purple-500 mr-2">Q1</span>看到有人在大街上滑倒，你的第一反應是？</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q1" value="superiority" class="mt-1 accent-orange-500">
+                            <span class="text-gray-700 dark:text-gray-300">忍不住笑出來，心裡想「還好不是我」（瞬間榮耀感）</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q1" value="relief" class="mt-1 accent-pink-500">
+                            <span class="text-gray-700 dark:text-gray-300">鬆了一口氣，覺得緊張感瞬間釋放</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q1" value="incongruity" class="mt-1 accent-purple-500">
+                            <span class="text-gray-700 dark:text-gray-300">覺得畫面很荒謬，跟預期的完全不一樣</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q1" value="bvt" class="mt-1 accent-emerald-500">
+                            <span class="text-gray-700 dark:text-gray-300">先看對方有沒有受傷，沒事的話才覺得好笑</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="quiz-question bg-gray-50 dark:bg-gray-700 rounded-2xl p-6 scroll-reveal" data-q="2">
+                    <h3 class="font-bold text-lg mb-4 dark:text-white"><span class="text-purple-500 mr-2">Q2</span>你最喜歡哪種類型的笑話？</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q2" value="superiority" class="mt-1 accent-orange-500">
+                            <span class="text-gray-700 dark:text-gray-300">調侃別人、模仿名人、嘲諷政治人物的段子</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q2" value="relief" class="mt-1 accent-pink-500">
+                            <span class="text-gray-700 dark:text-gray-300">黃色笑話、禁忌話題、壓力大的時候看的迷因</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q2" value="incongruity" class="mt-1 accent-purple-500">
+                            <span class="text-gray-700 dark:text-gray-300">雙關語、諧音梗、腦筋急轉彎、無厘頭</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q2" value="bvt" class="mt-1 accent-emerald-500">
+                            <span class="text-gray-700 dark:text-gray-300">有點冒犯但又不失溫度的黑色幽默</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="quiz-question bg-gray-50 dark:bg-gray-700 rounded-2xl p-6 scroll-reveal" data-q="3">
+                    <h3 class="font-bold text-lg mb-4 dark:text-white"><span class="text-purple-500 mr-2">Q3</span>在朋友聚會中講笑話，你通常會？</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q3" value="superiority" class="mt-1 accent-orange-500">
+                            <span class="text-gray-700 dark:text-gray-300">拿在場的人開涮，用機智展現自己的優越</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q3" value="relief" class="mt-1 accent-pink-500">
+                            <span class="text-gray-700 dark:text-gray-300">用笑話釋放大家的工作壓力或生活苦悶</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q3" value="incongruity" class="mt-1 accent-purple-500">
+                            <span class="text-gray-700 dark:text-gray-300">講一些出乎意料、邏輯跳躍的故事</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q3" value="bvt" class="mt-1 accent-emerald-500">
+                            <span class="text-gray-700 dark:text-gray-300">精準拿捏尺度，讓大家覺得「好險沒踩線」的那種刺激感</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="quiz-question bg-gray-50 dark:bg-gray-700 rounded-2xl p-6 scroll-reveal" data-q="4">
+                    <h3 class="font-bold text-lg mb-4 dark:text-white"><span class="text-purple-500 mr-2">Q4</span>為什麼魔術表演讓你驚訝但不好笑？</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q4" value="superiority" class="mt-1 accent-orange-500">
+                            <span class="text-gray-700 dark:text-gray-300">因為沒有人出糗，沒有「贏家」的感覺</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q4" value="relief" class="mt-1 accent-pink-500">
+                            <span class="text-gray-700 dark:text-gray-300">因為沒有壓抑的情緒需要釋放</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q4" value="incongruity" class="mt-1 accent-purple-500">
+                            <span class="text-gray-700 dark:text-gray-300">因為雖然違反預期，但沒有「笑點」來化解失諧</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q4" value="bvt" class="mt-1 accent-emerald-500">
+                            <span class="text-gray-700 dark:text-gray-300">因為魔術只有「違反」但缺乏「良性」的安全感</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="quiz-question bg-gray-50 dark:bg-gray-700 rounded-2xl p-6 scroll-reveal" data-q="5">
+                    <h3 class="font-bold text-lg mb-4 dark:text-white"><span class="text-purple-500 mr-2">Q5</span>你最認同以下哪句話？</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q5" value="superiority" class="mt-1 accent-orange-500">
+                            <span class="text-gray-700 dark:text-gray-300">「笑是人類最喜歡的合法欺凌」</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q5" value="relief" class="mt-1 accent-pink-500">
+                            <span class="text-gray-700 dark:text-gray-300">「笑是壓抑靈魂的短暫解放」</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q5" value="incongruity" class="mt-1 accent-purple-500">
+                            <span class="text-gray-700 dark:text-gray-300">「笑是大腦認知短路時的火花」</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-white dark:hover:bg-gray-600 cursor-pointer transition-colors">
+                            <input type="radio" name="q5" value="bvt" class="mt-1 accent-emerald-500">
+                            <span class="text-gray-700 dark:text-gray-300">「笑是在懸崖邊跳舞但不掉下去的快感」</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="submitQuiz()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 rounded-2xl text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-[1.02] scroll-reveal">
+                    <i class="fas fa-flask mr-2"></i>計算結果！
+                </button>
+            </div>
+
+            <!-- 測驗結果 -->
+            <div id="quiz-result" class="hidden mt-8 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/30 dark:to-teal-900/30 rounded-3xl p-8 border border-emerald-200 dark:border-emerald-700">
+                <div class="text-center">
+                    <div class="text-6xl mb-4" id="result-icon">🛡️</div>
+                    <h3 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400 mb-2">你的幽默 DNA 是：<span id="result-title">良性違反理論型</span></h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4" id="result-desc">你是精準的「踩線大師」！</p>
+                </div>
+                <div class="bg-white dark:bg-gray-700 rounded-xl p-4">
+                    <div class="flex justify-between text-sm mb-1"><span>優越理論</span><span id="score-superiority">0%</span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-3"><div id="bar-superiority" class="bg-orange-500 h-2 rounded-full transition-all" style="width:0%"></div></div>
+                    <div class="flex justify-between text-sm mb-1"><span>釋放理論</span><span id="score-relief">0%</span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-3"><div id="bar-relief" class="bg-pink-500 h-2 rounded-full transition-all" style="width:0%"></div></div>
+                    <div class="flex justify-between text-sm mb-1"><span>失諧理論</span><span id="score-incongruity">0%</span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mb-3"><div id="bar-incongruity" class="bg-purple-500 h-2 rounded-full transition-all" style="width:0%"></div></div>
+                    <div class="flex justify-between text-sm mb-1"><span>良性違反理論</span><span id="score-bvt">0%</span></div>
+                    <div class="w-full bg-gray-200 rounded-full h-2"><div id="bar-bvt" class="bg-emerald-500 h-2 rounded-full transition-all" style="width:0%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== 5. 理論發展時間線 ====== -->
+    <section class="py-16 px-6 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3">
+                    <span class="bg-gradient-to-r from-indigo-500 to-purple-500 gradient-text">📜 幽默理論發展時間線</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400">從古希臘哲學到 AI 時代的幽默科學</p>
+            </div>
+
+            <div class="relative timeline-dot">
+                <div class="space-y-12">
+                    <!-- 古希臘 -->
+                    <div class="relative flex items-center md:justify-between md:flex-row flex-col gap-4 scroll-reveal">
+                        <div class="md:w-5/12 w-full md:text-right text-center md:pr-8">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-lg border-l-4 border-orange-500 md:border-l-0 md:border-r-4">
+                                <h3 class="font-bold text-lg dark:text-white">古希臘時期</h3>
+                                <p class="text-orange-500 font-medium text-sm">~400 BC</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">柏拉圖認為笑是「邪惡的」，亞里斯多德提出模仿低劣者的喜劇觀——優越理論的雛形誕生。</p>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">1</div>
+                        <div class="md:w-5/12 w-full md:pl-8"></div>
+                    </div>
+
+                    <!-- 霍布斯 -->
+                    <div class="relative flex items-center md:justify-between md:flex-row flex-col gap-4 scroll-reveal">
+                        <div class="md:w-5/12 w-full md:text-right text-center md:pr-8"></div>
+                        <div class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">2</div>
+                        <div class="md:w-5/12 w-full md:pl-8">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-lg border-r-4 md:border-r-0 md:border-l-4 border-orange-600">
+                                <h3 class="font-bold text-lg dark:text-white">霍布斯《利維坦》</h3>
+                                <p class="text-orange-600 font-medium text-sm">1651</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">正式提出「瞬間榮耀」（Sudden Glory）概念：笑源於發現他人弱點時的優越感。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 康德 -->
+                    <div class="relative flex items-center md:justify-between md:flex-row flex-col gap-4 scroll-reveal">
+                        <div class="md:w-5/12 w-full md:text-right text-center md:pr-8">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-lg border-l-4 md:border-l-0 md:border-r-4 border-purple-500">
+                                <h3 class="font-bold text-lg dark:text-white">康德 & 叔本華</h3>
+                                <p class="text-purple-500 font-medium text-sm">1790 / 1819</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">失諧理論登場：笑聲來自「從期待到期待落空的突然轉換」。</p>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">3</div>
+                        <div class="md:w-5/12 w-full md:pl-8"></div>
+                    </div>
+
+                    <!-- 佛洛伊德 -->
+                    <div class="relative flex items-center md:justify-between md:flex-row flex-col gap-4 scroll-reveal">
+                        <div class="md:w-5/12 w-full md:text-right text-center md:pr-8"></div>
+                        <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">4</div>
+                        <div class="md:w-5/12 w-full md:pl-8">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-lg border-r-4 md:border-r-0 md:border-l-4 border-pink-500">
+                                <h3 class="font-bold text-lg dark:text-white">佛洛伊德《笑話與潛意識》</h3>
+                                <p class="text-pink-500 font-medium text-sm">1905</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">釋放理論：幽默是社會規範下被壓抑的性與攻擊本能的安全出口。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 柏格森 -->
+                    <div class="relative flex items-center md:justify-between md:flex-row flex-col gap-4 scroll-reveal">
+                        <div class="md:w-5/12 w-full md:text-right text-center md:pr-8">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-lg border-l-4 md:border-l-0 md:border-r-4 border-purple-600">
+                                <h3 class="font-bold text-lg dark:text-white">柏格森《笑》</h3>
+                                <p class="text-purple-600 font-medium text-sm">1900</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">提出「機械的鑲嵌」：當人類行為像機器一樣僵硬時，就會產生笑。</p>
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">5</div>
+                        <div class="md:w-5/12 w-full md:pl-8"></div>
+                    </div>
+
+                    <!-- BVT -->
+                    <div class="relative flex items-center md:justify-between md:flex-row flex-col gap-4 scroll-reveal">
+                        <div class="md:w-5/12 w-full md:text-right text-center md:pr-8"></div>
+                        <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">6</div>
+                        <div class="md:w-5/12 w-full md:pl-8">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-lg border-r-4 md:border-r-0 md:border-l-4 border-emerald-500">
+                                <h3 class="font-bold text-lg dark:text-white">良性違反理論（BVT）</h3>
+                                <p class="text-emerald-500 font-medium text-sm">2010</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">McGraw & Warren 整合三大理論，提出幽默 = 違反 + 良性 + 同時性。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2026 -->
+                    <div class="relative flex items-center md:justify-between md:flex-row flex-col gap-4 scroll-reveal">
+                        <div class="md:w-5/12 w-full md:text-right text-center md:pr-8">
+                            <div class="bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl p-5 shadow-lg text-white">
+                                <h3 class="font-bold text-lg">2026 整體洞見</h3>
+                                <p class="text-indigo-200 font-medium text-sm">AI & 迷因時代</p>
+                                <p class="text-indigo-100 text-sm mt-2">BVT 成為主流解釋框架，但「互動建構論」正在浮現。AI 能製造違反，卻抓不住「良性」。</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg animate-pulse">★</div>
+                        <div class="md:w-5/12 w-full md:pl-8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== 6. 2026年整體洞見專區 ====== -->
+    <section class="py-16 px-6 bg-white dark:bg-gray-800">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10 scroll-reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-4">
+                    <span class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 gradient-text">🔮 2026 年整體洞見</span>
+                </h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg">在迷因與 AI 時代，幽默理論將何去何從？</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-indigo-900/20 dark:via-purple-900/20 dark:to-pink-900/20 rounded-3xl p-8 md:p-12 border border-indigo-100 dark:border-indigo-800 scroll-reveal">
+                <div class="prose dark:prose-invert max-w-none">
+                    <p class="text-lg md:text-xl leading-relaxed text-gray-700 dark:text-gray-300 mb-6">
+                        站在2026年回望，幽默理論的版圖正在經歷深刻的變革。<strong class="text-indigo-600 dark:text-indigo-400">良性違反理論（BVT）已無疑成為當前解釋幽默的主流框架</strong>。它的優勢在於其強大的包容性與直觀性：它不僅能解釋傳統笑話，更精準捕捉了當代網路文化的核心——在「踩線」與「安全」之間反覆橫跳的迷因（Meme）本質。
+                    </p>
+
+                    <div class="grid md:grid-cols-3 gap-6 my-8">
+                        <div class="bg-white dark:bg-gray-700 rounded-2xl p-5 shadow-md">
+                            <div class="text-3xl mb-3">🤖</div>
+                            <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-2">AI 的笑話困境</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">AI 擅長製造「違反」卻無法判斷「良性」。這反向印證了 BVT：缺乏對人類社會規範與共情的深度理解，AI 的笑話只有違反而缺乏微妙的平衡。</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 rounded-2xl p-5 shadow-md">
+                            <div class="text-3xl mb-3">🌀</div>
+                            <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">迷因的互文性</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">「只有圈內人懂」的梗，其「良性」來自社群共享的知識背景。這顯示 BVT 的「良性」並非普世客觀，而是高度社群建構的。</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 rounded-2xl p-5 shadow-md">
+                            <div class="text-3xl mb-3">🎤</div>
+                            <h4 class="font-bold text-pink-600 dark:text-pink-400 mb-2">脫口秀的協商</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">孫慶容（2025）的研究顯示，幽默在表演者與觀眾的「笑聲協商」中動態生成。觀眾笑聲既是反饋，也是建構「良性」氛圍的推手。</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-700 rounded-2xl p-6 shadow-md border-l-4 border-indigo-500 my-8">
+                        <h4 class="font-bold text-lg mb-3 dark:text-white">是否存在「第五種理論」的趨勢？</h4>
+                        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                            是的，一股新的思潮正在浮現，我們可稱之為<strong>「互動建構論（Interactionist Construction Theory of Humor）」</strong>或<strong>「幽默的協商理論（Negotiation Theory of Humor）」</strong>。它並非推翻 BVT，而是對其進行補充與深化。該趨勢的核心論點是：<em>幽默的「良性」與「違反」並非預先存在於刺激物中的客觀屬性，而是在具體的社會互動序列中，通過參與者即時的話輪、表情與笑聲共同「協商」出來的</em>。
+                        </p>
+                    </div>
+
+                    <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                        正如主持人 B 在對談末尾所拋出的懸念：在我們這個越來越依賴演算法推送「客製化」內容的時代，當每個人都活在專屬的資訊同溫層裡，我們對「良性」與「冒犯」的共識正在逐漸瓦解。未來，我們還能擁有「共同」的幽默感嗎？還是笑聲最終會變成一種孤獨的個人體驗？這個問題，值得每一位愛笑的人深思。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== 7. 頁尾 ====== -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h4 class="text-white font-bold mb-3">📚 資料來源</h4>
+                    <ul class="text-sm space-y-2">
+                        <li>• 謝麗芹（2021）《因何而笑？關於幽默的起源與回顧研究》</li>
+                        <li>• 陳學志《幽默的性質與探討》</li>
+                        <li>• 國立空中大學《幽默的基本概念》講義</li>
+                        <li>• 孫慶容（2025）《初探台灣脫口秀節目中觀眾笑聲的序列結構及功能分析》</li>
+                        <li>• 維基媒體《幽默理論》</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">🛠️ 技術說明</h4>
+                    <ul class="text-sm space-y-2">
+                        <li>• 使用 Tailwind CSS (CDN) 建構響應式介面</li>
+                        <li>• 支援深色/淺色模式切換</li>
+                        <li>• 卡片互動與 Modal 彈窗效果</li>
+                        <li>• 滾動揭示動畫</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-sm">
+                <p>「幽默的哲學｜四大理論互動知識站」— 由 Grok 協助流程設計</p>
+                <p class="mt-2 text-gray-500">內容整合自五份學術文獻、DeepSeek 分析、NotebookLM Audio Overview Transcript 與 Kimi 初步整理</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== Modal ====== -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/60 modal-backdrop z-50 hidden overflow-y-auto" onclick="closeModal(event)">
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div id="modal-content" class="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+                <!-- 內容由 JS 動態填入 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ====== Dark Mode ======
+    function toggleDark() {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    }
+
+    // ====== Scroll Reveal ======
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    // ====== Theory Data ======
+    const theoryData = {
+        superiority: {
+            title: '優越理論',
+            subtitle: 'Superiority Theory',
+            icon: '👑',
+            color: 'superiority',
+            colorHex: '#F97316',
+            representatives: '柏拉圖 (Plato)、亞里斯多德 (Aristotle)、湯瑪斯·霍布斯 (Thomas Hobbes, 1651)、查爾斯·格魯納 (Charles Gruner, 1997)',
+            core: '笑是一種「突然的榮耀感」（Sudden Glory），源於個體透過與他人的弱點、不幸或過去的自己進行比較，從而獲得優越感和自尊的提升。',
+            quote: '「笑是當人們和以前的自己做比較，或發現他人的缺點時，突然感到自己非常傑出所引起的『意外的榮耀』。」（Hobbes, 1651）',
+            quote2: '「幽默是一種競爭的、有輸有贏的遊戲形式……競爭和侵略的傾向性使得人類生存與繁榮。」（Gruner, 1997）',
+            criticism: [
+                '過度強調攻擊性與惡意，難以解釋非攻擊性的幽默（如雙關語、無厘頭）',
+                '無法解釋為何人們會嘲笑自己（自嘲），或在無比較對象時發笑',
+                '實證研究中，地位較低的個體（如員工）反而比地位高者（老闆）更容易發笑（Provine, 2001）'
+            ],
+            support: [
+                '心理學：攻擊性卡通評分與感知趣味性呈正相關（謝麗芹，2021）',
+                '網路文化：「地獄梗」、PTT 八卦版的「鄉民」集體嘲諷文化',
+                '脫口秀：《博恩夜夜秀》中主持人以「雞排姊／雞排嬤」調侃嘉賓年齡（孫慶容，2025）'
+            ],
+            complement: '與釋放理論互補：優越感的獲得本身就是一種壓力的釋放。與失諧理論互補：他人的愚蠢行為本身就是一種「違反社會規範」的失諧情境。與良性違反理論互補：在「安全距離」下嘲笑他人，構成「良性違反」。',
+            examples: [
+                { name: '🍌 香蕉皮經典', desc: '主持人 A 在 Podcast 中說：「看到別人踩到香蕉皮摔倒時，心裡閃過的是『還好不是我』的瞬間榮耀。」這正是優越理論的最佳寫照。' },
+                { name: '👱‍♀️ 金髮笨女郎笑話', desc: '以特定族群之「愚笨」襯托聽者優越感——「你聽到笑點並笑出聲的同時，其實是在心理上確認了自己的智商優越。」' },
+                { name: '📺 脫口秀戲弄嘉賓', desc: '《博恩夜夜秀》中全場觀眾因戲弄而哄堂大笑時，「那股笑聲其實是在空間裡建立一種權力階級，確認了主持人和觀眾此刻處於優勢地位。」（孫慶容，2025）' },
+                { name: '🎭 政治模仿秀', desc: '如《全民大悶鍋》對政治人物的模仿與嘲諷，觀眾以笑聲表達對權威的優越姿態。' }
+            ],
+            types: '嘲諷 (Sarcasm)、貶損型幽默 (Disparagement humor)、黑色幽默、政治模仿秀、肢體笨拙類的滑稽劇（如豆豆先生出糗）'
+        },
+        relief: {
+            title: '釋放理論',
+            subtitle: 'Relief Theory',
+            icon: '⚡',
+            color: 'relief',
+            colorHex: '#EC4899',
+            representatives: '赫伯特·史賓塞 (Herbert Spencer)、西格蒙德·佛洛伊德 (Sigmund Freud, 1905/1960)',
+            core: '笑是神經能量或心理壓力的釋放。社會規範和禁忌壓抑了人類的性與攻擊本能，幽默則提供了一個被社會接受的出口，使積累的緊張能量得以宣洩（catharsis）。',
+            quote: '「幽默、機智、喜感三種不同精神能量可轉化為笑……幽默中樂趣的主要來源是欲望在潛意識的層次尋求宣洩。」（Freud）',
+            quote2: '「透過笑話的淨化作用，便不一定會產生冒犯，而在幽默的場合，針對真正的性的暴力可以相對減少之。」（國立空中大學講義）',
+            criticism: [
+                '過度依賴「水壓式」的類比，難以進行嚴謹的科學驗證',
+                '無法解釋純粹的認知性幽默，如數學笑話或語言遊戲',
+                '忽略了幽默的社會建構與互動層面'
+            ],
+            support: [
+                'Shurcliff (1968) 實驗：高度緊張的被試者在發現威脅源是假的時候（老鼠是玩具），會爆發出更強烈的笑聲（謝麗芹，2021）',
+                '網路文化中對社畜生活、房價高漲的苦中作樂，可視為對現實壓力的釋放',
+                '蘇聯時期民間流傳大量政治笑話，作為避免心理崩潰的生存機制'
+            ],
+            complement: '與優越理論互補：攻擊性笑話既是優越感的展現，也是對權威壓抑的反彈與釋放。與失諧理論互補：笑點繞過內心「稽查者」使被壓抑念頭短暫浮現，本身就是認知失諧。與良性違反理論互補：「違反」即觸碰禁忌，「良性」即確保該釋放是安全的。',
+            examples: [
+                { name: '😂 政治笑話（蘇聯）', desc: '主持人 A&B 在 Podcast 中舉例：「最短的笑話是什麼？」「共產主義。」這類笑話「實質上是處於極大生存壓力下的人們，為了避免心理崩潰而發展出的生存機制。」' },
+                { name: '🔞 黃色笑話', desc: '佛洛伊德認為「一個包裝精巧的黃色笑話，等於是給了你一個社會允許的無傷大雅藉口，讓你把潛意識裡對性禁忌的緊張能量給排出來。」' },
+                { name: '🏢 社畜迷因', desc: '網路上對工作壓力、加班文化的自嘲式迷因，正是現代人透過幽默釋放生活壓力的典型表現。' },
+                { name: '🚽 排泄物笑話', desc: '國立空中大學講義指出：「與大小便的排泄訓練相關的笑話，是對於生理控制機能的一種暫時性解除。」' }
+            ],
+            types: '黃色笑話 / 性幽默、政治笑話（特別是極權社會下的）、與排泄物相關的笑話、緩解尷尬情境的幽默'
+        },
+        incongruity: {
+            title: '失諧理論',
+            subtitle: 'Incongruity Theory',
+            icon: '🧩',
+            color: 'incongruity',
+            colorHex: '#8B5CF6',
+            representatives: '伊曼努爾·康德 (Immanuel Kant)、亞瑟·叔本華 (Arthur Schopenhauer)、亨利·柏格森 (Henri Bergson)',
+            core: '幽默源自於認知上的不一致。當人們的預期與現實結果之間出現突然的矛盾、落差或不協調，且這種矛盾在意義上能被某種方式消解或理解時，便會引發笑意。',
+            quote: '「幽默來自於『從期待到期待落空的突然轉換』。」（Kant）',
+            quote2: '「兩個或更多不一致、不適合、不協調的部分或情況，在一個複雜的對象或集合中統一起來……笑便源出於此。」（Attardo, 1997）',
+            criticism: [
+                '無法區分單純的「驚訝」與「好笑」（魔術或悲劇也違反預期但不好笑）',
+                '忽略了情感與社會動機，無法解釋為何有些失諧好笑，有些卻令人困惑或恐懼',
+                '對幽默的「消解」階段解釋不足，有些幽默是純粹的荒謬而無需消解'
+            ],
+            support: [
+                '雙重連結性（Bisociation）理論：笑聲來自於一個概念同時穿梭於兩種互不相容的參照框架中（Koestler）',
+                'AI 生成迷因中常見的「預期 vs. 現實」對比圖、諧音梗、毫無邏輯的迷因',
+                '絕大多數笑話結構（鋪陳→笑點）的最佳解釋框架'
+            ],
+            complement: '與優越理論互補：當失諧對象是他人愚笨行為時，會同時觸發優越感。與釋放理論互補：認知失諧帶來的張力需要被「消解」，消解過程本身就是心理釋放。與良性違反理論互補：失諧是「違反」的認知基礎，良性評價決定了該失諧是「好笑」還是「威脅」。',
+            examples: [
+                { name: '🍶 梁實秋「花酒」雙關', desc: '主持人 A 在 Podcast 中說：「『花酒』同時指花生配酒與風月場所，兩個語境天差地遠，卻突然在同一個句子裡相撞，大腦的預測模型瞬間崩潰，你就會覺得很好笑。」' },
+                { name: '🐪 GEICO 駱駝廣告', desc: '主持人 B 稱之為「教科書級的失諧示範」：「畫面開頭是極度無聊的現代企業辦公室，結果下一秒一隻活生生的駱駝到處問人家『今天星期幾？』——這種把高度文明嚴肅的場景，瞬間墜入低俗荒謬的動物行為裡的手法，直接把大腦的預期摔得粉碎。」' },
+                { name: '🎩 魔術 vs. 笑話', desc: '主持人 A 的經典挑戰：「如果只要是『不一致』就會好笑，那魔術表演怎麼解釋？魔術師把大象變不見，絕對超級違反預期，但我坐在台下並不是哈哈大笑，我是張大嘴巴發出『哇』的驚嘆聲啊！」' },
+                { name: '🤔 腦筋急轉彎', desc: '挑戰常設性邏輯，讓閱聽者邏輯被破壞、尷尬和荒謬產生笑意——失諧理論的日常應用。' }
+            ],
+            types: '雙關語 / 諧音梗、腦筋急轉彎、荒誕劇 (Absurdist humor)、無厘頭幽默、大部分笑話的「鋪陳-笑點」結構'
+        },
+        bvt: {
+            title: '良性違反理論',
+            subtitle: 'Benign Violation Theory (BVT)',
+            icon: '🛡️',
+            color: 'bvt',
+            colorHex: '#10B981',
+            representatives: 'A. 彼得·麥格羅 (A. Peter McGraw)、卡萊布·沃倫 (Caleb Warren)，2010年提出',
+            core: '幽默的發生必須同時滿足三個條件：(1) 某種事物違反了個人對世界「該如何」的預期或規範（Violation）；(2) 該違反情境被評價為是良性的、安全的或可接受的（Benign）；(3) 這兩種認知同時存在（Simultaneity）。',
+            quote: '「單獨的違反行為會導致厭惡、恐懼、憂慮等消極情緒，只有當違反行為同時受到個體的良性評價時才能引起幽默欣賞。」（謝麗芹，2021）',
+            quote2: '「良性冒犯的幽默建立在三個條件：1. 必須是個冒犯，2. 必須是良性的情境，3. 同時發生並重疊。」（McGraw，引自國立空中大學講義）',
+            criticism: [
+                '「良性」的界線高度主觀，受文化、心理距離與個人承諾影響',
+                '對純粹的語言遊戲（如繞口令）解釋力較弱，因該類幽默的「違反性」較低',
+                '過於概括，可能只是一個描述性框架而非深層的心理機制'
+            ],
+            support: [
+                'McGraw & Warren (2010) 的教堂促銷實驗：對低承諾者而言，教堂送越野車是「良性違反」，因此好笑；對高承諾者則只覺冒犯（謝麗芹，2021）',
+                '神經科學：右腦前額葉負責偵測失諧（違反），邊緣系統與多巴胺分泌負責愉悅評估（良性），呼應 BVT 的雙重處理模型',
+                '能精準解釋「地獄梗」和迷因文化：圈內人共享的知識背景賦予了冒犯內容「良性」的特質'
+            ],
+            complement: '該理論本質上是對前三者的整合與修正：「違反」涵蓋了失諧論的認知矛盾、優越論的社會規範逾越、釋放論的禁忌挑戰；「良性」則解釋了為何前三者理論中的元素並非總是引發幽默，必須處於「安全距離」內。',
+            examples: [
+                { name: '🤣 搔癢經典', desc: '主持人 A&B 在 Podcast 中以搔癢說明 BVT：「被親友搔癢時，前額葉偵測到『違反』（物理侵犯），邊緣系統判定『良性』（信任的人）→ 警報解除，多巴胺分泌，你就大笑了。但同樣的動作，深夜公車上陌生人突然伸手撓你——你會感到極度恐懼，絕對笑不出來！」' },
+                { name: '⛪ 教堂抽越野車實驗', desc: '主持人 A 描述 McGraw & Warren (2010) 的心理學實驗：「對於不去教堂的『非信徒』，神聖場合搞抽獎是『良性違反』，所以覺得好笑。但對虔誠信徒來說，這不僅是違反，更是褻瀆！這完美證明了幽默的邊界是高度主觀的。」' },
+                { name: '💀 地獄梗與迷因', desc: '主持人 A 說：「地獄梗其實極度冒犯，但為什麼在特定網路論壇裡大家笑得那麼開心？是因為那個社群有一種默契——大家知道這只是在玩邊界遊戲。共同的知識背景賦予了那個地獄梗良性的特質。」' },
+                { name: '🎤 脫口秀觀眾笑聲協商', desc: '孫慶容（2025）的研究顯示：觀眾的笑聲不只是被動反應，更是「潤滑劑」——減輕面子威脅，與說話者建立積極立場，賦予越界行為「安全」的標籤。這是 BVT 在動態互動中的實證支持。' }
+            ],
+            types: '各類型幽默的核心機制、嘲諷（保持距離的攻擊）、禁忌玩笑（安全情境下的違反）、尷尬情境的幽默、黑色幽默（悲劇加上時間/心理距離）、AI 生成笑話（測試邊界的違反）'
+        }
+    };
+
+    function openModal(key) {
+        const d = theoryData[key];
+        const c = d.color;
+        const content = document.getElementById('modal-content');
+        content.innerHTML = `
+            <div class="relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors z-10">
+                    <i class="fas fa-times text-gray-600 dark:text-gray-300"></i>
+                </button>
+                <div class="bg-${c} text-white p-8 rounded-t-3xl">
+                    <div class="text-6xl mb-4">${d.icon}</div>
+                    <h2 class="text-3xl font-black">${d.title}</h2>
+                    <p class="opacity-80">${d.subtitle}</p>
+                </div>
+                <div class="p-8 space-y-6 max-h-[60vh] overflow-y-auto">
+                    <!-- 代表人物與核心論點 -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-2 text-${c}"><i class="fas fa-user-tie mr-2"></i>代表人物</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">${d.representatives}</p>
+                    </div>
+                    <div class="bg-${c}-light dark:bg-${c}/10 rounded-xl p-4 border-l-4 border-${c}">
+                        <h3 class="font-bold text-${c} mb-2"><i class="fas fa-lightbulb mr-2"></i>核心論點</h3>
+                        <p class="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">${d.core}</p>
+                    </div>
+                    <!-- 關鍵引用 -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-3 text-${c}"><i class="fas fa-quote-left mr-2"></i>關鍵引用</h3>
+                        <div class="space-y-3">
+                            <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4 border-l-4 border-${c}">
+                                <p class="text-gray-700 dark:text-gray-300 italic text-sm">${d.quote}</p>
+                            </div>
+                            ${d.quote2 ? `<div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4 border-l-4 border-${c}">
+                                <p class="text-gray-700 dark:text-gray-300 italic text-sm">${d.quote2}</p>
+                            </div>` : ''}
+                        </div>
+                    </div>
+                    <!-- 主要批評 -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-3 text-red-500"><i class="fas fa-exclamation-triangle mr-2"></i>主要批評</h3>
+                        <ul class="space-y-2">
+                            ${d.criticism.map(c => `<li class="text-sm text-gray-600 dark:text-gray-300 flex items-start gap-2"><span class="text-red-400 mt-1">•</span>${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <!-- 現代支持 -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-3 text-green-500"><i class="fas fa-check-circle mr-2"></i>現代支持證據</h3>
+                        <ul class="space-y-2">
+                            ${d.support.map(s => `<li class="text-sm text-gray-600 dark:text-gray-300 flex items-start gap-2"><span class="text-green-400 mt-1">✓</span>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <!-- 互補性 -->
+                    <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-4 border border-indigo-200 dark:border-indigo-700">
+                        <h3 class="font-bold text-indigo-600 dark:text-indigo-400 mb-2"><i class="fas fa-link mr-2"></i>與其他理論的互補性</h3>
+                        <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">${d.complement}</p>
+                    </div>
+                    <!-- Podcast 金句與真實例子 -->
+                    <div>
+                        <h3 class="font-bold text-lg mb-3 text-purple-600 dark:text-purple-400"><i class="fas fa-microphone mr-2"></i>Podcast 金句與真實例子</h3>
+                        <div class="space-y-3">
+                            ${d.examples.map(e => `
+                                <div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-4">
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 text-sm mb-1">${e.name}</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${e.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <!-- 最適合解釋的幽默類型 -->
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
+                        <h3 class="font-bold text-gray-700 dark:text-gray-300 mb-2"><i class="fas fa-tags mr-2"></i>最適合解釋的幽默類型</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">${d.types}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('modal-overlay').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(e) {
+        if (!e || e.target === document.getElementById('modal-overlay')) {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // ====== Quiz ======
+    function submitQuiz() {
+        const scores = { superiority: 0, relief: 0, incongruity: 0, bvt: 0 };
+        let answered = 0;
+        for (let i = 1; i <= 5; i++) {
+            const sel = document.querySelector(`input[name="q${i}"]:checked`);
+            if (sel) { scores[sel.value]++; answered++; }
+        }
+        if (answered < 5) { alert('請回答所有題目喔！😊'); return; }
+
+        // Confetti
+        for (let i = 0; i < 30; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.backgroundColor = ['#F97316','#EC4899','#8B5CF6','#10B981','#3B82F6'][Math.floor(Math.random()*5)];
+            c.style.animationDuration = (2 + Math.random() * 2) + 's';
+            c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 4000);
+        }
+
+        // Determine result (BVT as default highest)
+        let max = Math.max(...Object.values(scores));
+        let resultKey = 'bvt';
+        if (scores.superiority === max) resultKey = 'superiority';
+        else if (scores.relief === max) resultKey = 'relief';
+        else if (scores.incongruity === max) resultKey = 'incongruity';
+
+        const resultMap = {
+            superiority: { icon: '👑', title: '優越理論型', desc: '你是天生的「榮耀獵人」！你享受那種「還好不是我」的優越快感，嘲諷和模仿是你的拿手好戲。小心別讓優越感變成霸凌喔！' },
+            relief: { icon: '⚡', title: '釋放理論型', desc: '你是壓力的「解壓閥」！你透過幽默釋放生活中累積的緊張能量，黃色笑話和政治諷刺是你的最愛。記得：釋放也要有分寸！' },
+            incongruity: { icon: '🧩', title: '失諧理論型', desc: '你是大腦的「短路專家」！你熱愛雙關語、諧音梗和無厘頭，享受認知錯位帶來的智力快感。你的大腦總在尋找預期與現實的落差！' },
+            bvt: { icon: '🛡️', title: '良性違反理論型', desc: '你是精準的「踩線大師」！你深諳「危險與安全」之間的平衡藝術，黑色幽默和地獄梗是你的招牌。你的大腦就像一台精密的安全評估儀！' }
+        };
+
+        const r = resultMap[resultKey];
+        document.getElementById('result-icon').textContent = r.icon;
+        document.getElementById('result-title').textContent = r.title;
+        document.getElementById('result-desc').textContent = r.desc;
+
+        const total = 5;
+        document.getElementById('score-superiority').textContent = Math.round(scores.superiority/total*100) + '%';
+        document.getElementById('score-relief').textContent = Math.round(scores.relief/total*100) + '%';
+        document.getElementById('score-incongruity').textContent = Math.round(scores.incongruity/total*100) + '%';
+        document.getElementById('score-bvt').textContent = Math.round(scores.bvt/total*100) + '%';
+
+        setTimeout(() => {
+            document.getElementById('bar-superiority').style.width = Math.round(scores.superiority/total*100) + '%';
+            document.getElementById('bar-relief').style.width = Math.round(scores.relief/total*100) + '%';
+            document.getElementById('bar-incongruity').style.width = Math.round(scores.incongruity/total*100) + '%';
+            document.getElementById('bar-bvt').style.width = Math.round(scores.bvt/total*100) + '%';
+        }, 100);
+
+        document.getElementById('quiz-result').classList.remove('hidden');
+        document.getElementById('quiz-result').scrollIntoView({ behavior: 'smooth' });
+    }
+    </script>
+</body>
+</html>
